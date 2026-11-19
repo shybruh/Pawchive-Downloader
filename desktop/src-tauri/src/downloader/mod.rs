@@ -16,6 +16,7 @@ pub mod naming;
 pub mod order;
 pub mod plan;
 pub mod queue;
+pub mod queue_file;
 pub mod queue_view;
 pub mod service;
 pub mod scan;

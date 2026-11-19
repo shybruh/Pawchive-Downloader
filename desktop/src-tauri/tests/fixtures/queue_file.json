@@ -1,0 +1,1253 @@
+{
+ "files": {
+  "dl\\Alice [patreon]\\post\\whole.jpg": 1000,
+  "dl\\Alice [patreon]\\post\\part.jpg": 400,
+  "dl\\Alice [patreon]\\post\\empty.jpg": 0,
+  "wl1\\Bob\\any.png": 50
+ },
+ "download_dir": "<B>\\dl",
+ "reads": [
+  {
+   "name": "settings root",
+   "content": {
+    "settings": {
+     "download_dir": "E:\\old\\dl"
+    },
+    "tasks": [
+     {
+      "url": "https://x/1",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\whole.jpg",
+      "file_size": 1000,
+      "status": "pending"
+     },
+     {
+      "url": "https://x/2",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\part.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "ost\\part.jpg",
+      "file_size": 1000,
+      "status": "downloading"
+     },
+     {
+      "url": "https://x/3",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\whole.jpg",
+      "file_size": 0,
+      "status": "failed"
+     },
+     {
+      "url": "https://x/4",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\empty.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\empty.jpg",
+      "file_size": 10,
+      "status": "retrying"
+     },
+     {
+      "url": "https://x/5",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\new.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "post\\new.jpg",
+      "status": "retrying"
+     },
+     {
+      "url": "HTTP://x/6",
+      "target_path": "<B>\\wl1\\Bob\\any.png",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "\\Bob\\any.png",
+      "file_size": 40
+     },
+     {
+      "url": "https://x/7",
+      "target_path": "<B>\\wl2\\deep\\x.bin",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "2\\deep\\x.bin",
+      "status": "completed",
+      "downloaded_bytes": 5
+     },
+     {
+      "url": "https://x/8",
+      "target_path": "E:\\old\\dl\\Carol [fanbox]\\p 1\\c.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "x]\\p 1\\c.jpg"
+     },
+     {
+      "url": "https://x/9",
+      "target_path": "C:\\Users\\me\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\evil.exe",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "tup\\evil.exe"
+     },
+     {
+      "url": "https://x/10",
+      "target_path": "relative\\folder\\r.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "folder\\r.jpg"
+     },
+     {
+      "url": "https://x/11",
+      "target_path": "..\\..\\escape\\e.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "escape\\e.jpg"
+     },
+     {
+      "url": "https://x/12",
+      "target_path": "C:",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "C:"
+     },
+     {
+      "url": "https://x/13",
+      "target_path": "/mnt/e/old/dl/Dave/d.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "l/Dave/d.jpg"
+     },
+     {
+      "url": "https://x/14",
+      "target_path": "E:\\old\\dl",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "E:\\old\\dl"
+     },
+     {
+      "url": "https://x/15",
+      "target_path": "Z:\\bad<name>|here?\\f*le:.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "e?\\f*le:.jpg"
+     },
+     {
+      "url": "tg://msg/16",
+      "target_path": "E:\\old\\dl\\Tele\\t.mp4",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "l\\Tele\\t.mp4"
+     },
+     {
+      "url": "ftp://x/17",
+      "target_path": "<B>\\dl\\f.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "diz\\dl\\f.jpg"
+     },
+     {
+      "url": "",
+      "target_path": "<B>\\dl\\g.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "diz\\dl\\g.jpg"
+     },
+     {
+      "url": "https://x/19",
+      "target_path": "",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": ""
+     },
+     "not a task",
+     5,
+     null
+    ]
+   },
+   "ok": true,
+   "warnings": [
+    "5 file(s) in the imported queue pointed outside your download folders; they'll be saved inside <B>\\dl instead.",
+    "4 entr(y/ies) in the imported queue had no usable link and were left out."
+   ],
+   "tasks": [
+    {
+     "url": "https://x/1",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+     "status": "completed",
+     "downloaded_bytes": 1000,
+     "file_size": 1000,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/2",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\part.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 1000,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/3",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+     "status": "completed",
+     "downloaded_bytes": 1000,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/4",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\empty.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 10,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/5",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\new.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "HTTP://x/6",
+     "target_path": "<B>\\wl1\\Bob\\any.png",
+     "status": "completed",
+     "downloaded_bytes": 50,
+     "file_size": 40,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/7",
+     "target_path": "<B>\\wl2\\deep\\x.bin",
+     "status": "completed",
+     "downloaded_bytes": 5,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/8",
+     "target_path": "<B>\\dl\\Carol [fanbox]\\p 1\\c.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/9",
+     "target_path": "<B>\\dl\\Programs\\Startup\\evil.exe",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/10",
+     "target_path": "<B>\\dl\\relative\\folder\\r.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/11",
+     "target_path": "<B>\\dl\\escape\\e.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/13",
+     "target_path": "<B>\\dl\\Dave\\d.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/14",
+     "target_path": "<B>\\dl\\old\\dl",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/15",
+     "target_path": "<B>\\dl\\bad _here\\f_le_.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "tg://msg/16",
+     "target_path": "<B>\\dl\\Tele\\t.mp4",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    }
+   ]
+  },
+  {
+   "name": "summary root",
+   "content": {
+    "_summary": {
+     "destination_directory": "/mnt/e/old/dl"
+    },
+    "tasks": [
+     {
+      "url": "https://x/1",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\whole.jpg",
+      "file_size": 1000,
+      "status": "pending"
+     },
+     {
+      "url": "https://x/2",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\part.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "ost\\part.jpg",
+      "file_size": 1000,
+      "status": "downloading"
+     },
+     {
+      "url": "https://x/3",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\whole.jpg",
+      "file_size": 0,
+      "status": "failed"
+     },
+     {
+      "url": "https://x/4",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\empty.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\empty.jpg",
+      "file_size": 10,
+      "status": "retrying"
+     },
+     {
+      "url": "https://x/5",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\new.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "post\\new.jpg",
+      "status": "retrying"
+     },
+     {
+      "url": "HTTP://x/6",
+      "target_path": "<B>\\wl1\\Bob\\any.png",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "\\Bob\\any.png",
+      "file_size": 40
+     },
+     {
+      "url": "https://x/7",
+      "target_path": "<B>\\wl2\\deep\\x.bin",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "2\\deep\\x.bin",
+      "status": "completed",
+      "downloaded_bytes": 5
+     },
+     {
+      "url": "https://x/8",
+      "target_path": "E:\\old\\dl\\Carol [fanbox]\\p 1\\c.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "x]\\p 1\\c.jpg"
+     },
+     {
+      "url": "https://x/9",
+      "target_path": "C:\\Users\\me\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\evil.exe",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "tup\\evil.exe"
+     },
+     {
+      "url": "https://x/10",
+      "target_path": "relative\\folder\\r.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "folder\\r.jpg"
+     },
+     {
+      "url": "https://x/11",
+      "target_path": "..\\..\\escape\\e.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "escape\\e.jpg"
+     },
+     {
+      "url": "https://x/12",
+      "target_path": "C:",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "C:"
+     },
+     {
+      "url": "https://x/13",
+      "target_path": "/mnt/e/old/dl/Dave/d.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "l/Dave/d.jpg"
+     },
+     {
+      "url": "https://x/14",
+      "target_path": "E:\\old\\dl",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "E:\\old\\dl"
+     },
+     {
+      "url": "https://x/15",
+      "target_path": "Z:\\bad<name>|here?\\f*le:.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "e?\\f*le:.jpg"
+     },
+     {
+      "url": "tg://msg/16",
+      "target_path": "E:\\old\\dl\\Tele\\t.mp4",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "l\\Tele\\t.mp4"
+     },
+     {
+      "url": "ftp://x/17",
+      "target_path": "<B>\\dl\\f.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "diz\\dl\\f.jpg"
+     },
+     {
+      "url": "",
+      "target_path": "<B>\\dl\\g.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "diz\\dl\\g.jpg"
+     },
+     {
+      "url": "https://x/19",
+      "target_path": "",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": ""
+     },
+     "not a task",
+     5,
+     null
+    ]
+   },
+   "ok": true,
+   "warnings": [
+    "5 file(s) in the imported queue pointed outside your download folders; they'll be saved inside <B>\\dl instead.",
+    "4 entr(y/ies) in the imported queue had no usable link and were left out."
+   ],
+   "tasks": [
+    {
+     "url": "https://x/1",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+     "status": "completed",
+     "downloaded_bytes": 1000,
+     "file_size": 1000,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/2",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\part.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 1000,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/3",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+     "status": "completed",
+     "downloaded_bytes": 1000,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/4",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\empty.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 10,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/5",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\new.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "HTTP://x/6",
+     "target_path": "<B>\\wl1\\Bob\\any.png",
+     "status": "completed",
+     "downloaded_bytes": 50,
+     "file_size": 40,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/7",
+     "target_path": "<B>\\wl2\\deep\\x.bin",
+     "status": "completed",
+     "downloaded_bytes": 5,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/8",
+     "target_path": "<B>\\dl\\Carol [fanbox]\\p 1\\c.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/9",
+     "target_path": "<B>\\dl\\Programs\\Startup\\evil.exe",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/10",
+     "target_path": "<B>\\dl\\relative\\folder\\r.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/11",
+     "target_path": "<B>\\dl\\escape\\e.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/13",
+     "target_path": "<B>\\dl\\Dave\\d.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/14",
+     "target_path": "<B>\\dl\\old\\dl",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/15",
+     "target_path": "<B>\\dl\\bad _here\\f_le_.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "tg://msg/16",
+     "target_path": "<B>\\dl\\Tele\\t.mp4",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    }
+   ]
+  },
+  {
+   "name": "no root",
+   "content": {
+    "tasks": [
+     {
+      "url": "https://x/1",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\whole.jpg",
+      "file_size": 1000,
+      "status": "pending"
+     },
+     {
+      "url": "https://x/2",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\part.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "ost\\part.jpg",
+      "file_size": 1000,
+      "status": "downloading"
+     },
+     {
+      "url": "https://x/3",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\whole.jpg",
+      "file_size": 0,
+      "status": "failed"
+     },
+     {
+      "url": "https://x/4",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\empty.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "st\\empty.jpg",
+      "file_size": 10,
+      "status": "retrying"
+     },
+     {
+      "url": "https://x/5",
+      "target_path": "<B>\\dl\\Alice [patreon]\\post\\new.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "post\\new.jpg",
+      "status": "retrying"
+     },
+     {
+      "url": "HTTP://x/6",
+      "target_path": "<B>\\wl1\\Bob\\any.png",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "\\Bob\\any.png",
+      "file_size": 40
+     },
+     {
+      "url": "https://x/7",
+      "target_path": "<B>\\wl2\\deep\\x.bin",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "2\\deep\\x.bin",
+      "status": "completed",
+      "downloaded_bytes": 5
+     },
+     {
+      "url": "https://x/8",
+      "target_path": "E:\\old\\dl\\Carol [fanbox]\\p 1\\c.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "x]\\p 1\\c.jpg"
+     },
+     {
+      "url": "https://x/9",
+      "target_path": "C:\\Users\\me\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\evil.exe",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "tup\\evil.exe"
+     },
+     {
+      "url": "https://x/10",
+      "target_path": "relative\\folder\\r.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "folder\\r.jpg"
+     },
+     {
+      "url": "https://x/11",
+      "target_path": "..\\..\\escape\\e.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "escape\\e.jpg"
+     },
+     {
+      "url": "https://x/12",
+      "target_path": "C:",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "C:"
+     },
+     {
+      "url": "https://x/13",
+      "target_path": "/mnt/e/old/dl/Dave/d.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "l/Dave/d.jpg"
+     },
+     {
+      "url": "https://x/14",
+      "target_path": "E:\\old\\dl",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "E:\\old\\dl"
+     },
+     {
+      "url": "https://x/15",
+      "target_path": "Z:\\bad<name>|here?\\f*le:.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "e?\\f*le:.jpg"
+     },
+     {
+      "url": "tg://msg/16",
+      "target_path": "E:\\old\\dl\\Tele\\t.mp4",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "l\\Tele\\t.mp4"
+     },
+     {
+      "url": "ftp://x/17",
+      "target_path": "<B>\\dl\\f.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "diz\\dl\\f.jpg"
+     },
+     {
+      "url": "",
+      "target_path": "<B>\\dl\\g.jpg",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": "diz\\dl\\g.jpg"
+     },
+     {
+      "url": "https://x/19",
+      "target_path": "",
+      "post_title": "P",
+      "creator_name": "Alice",
+      "service": "patreon",
+      "post_id": "1",
+      "file_id": ""
+     },
+     "not a task",
+     5,
+     null
+    ]
+   },
+   "ok": true,
+   "warnings": [
+    "8 file(s) in the imported queue pointed outside your download folders; they'll be saved inside <B>\\dl instead.",
+    "4 entr(y/ies) in the imported queue had no usable link and were left out."
+   ],
+   "tasks": [
+    {
+     "url": "https://x/1",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+     "status": "completed",
+     "downloaded_bytes": 1000,
+     "file_size": 1000,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/2",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\part.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 1000,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/3",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\whole.jpg",
+     "status": "completed",
+     "downloaded_bytes": 1000,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/4",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\empty.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 10,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/5",
+     "target_path": "<B>\\dl\\Alice [patreon]\\post\\new.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "HTTP://x/6",
+     "target_path": "<B>\\wl1\\Bob\\any.png",
+     "status": "completed",
+     "downloaded_bytes": 50,
+     "file_size": 40,
+     "creator_name": "Alice",
+     "progress_pct": 100
+    },
+    {
+     "url": "https://x/7",
+     "target_path": "<B>\\wl2\\deep\\x.bin",
+     "status": "completed",
+     "downloaded_bytes": 5,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/8",
+     "target_path": "<B>\\dl\\Carol [fanbox]\\p 1\\c.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/9",
+     "target_path": "<B>\\dl\\Programs\\Startup\\evil.exe",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/10",
+     "target_path": "<B>\\dl\\relative\\folder\\r.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/11",
+     "target_path": "<B>\\dl\\escape\\e.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/13",
+     "target_path": "<B>\\dl\\dl\\Dave\\d.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/14",
+     "target_path": "<B>\\dl\\old\\dl",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "https://x/15",
+     "target_path": "<B>\\dl\\bad _here\\f_le_.jpg",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    },
+    {
+     "url": "tg://msg/16",
+     "target_path": "<B>\\dl\\dl\\Tele\\t.mp4",
+     "status": "pending",
+     "downloaded_bytes": 0,
+     "file_size": 0,
+     "creator_name": "Alice",
+     "progress_pct": 0
+    }
+   ]
+  },
+  {
+   "name": "no tasks",
+   "content": {
+    "settings": {}
+   },
+   "ok": false,
+   "error": "ValueError"
+  },
+  {
+   "name": "empty tasks",
+   "content": {
+    "tasks": []
+   },
+   "ok": false,
+   "error": "ValueError"
+  },
+  {
+   "name": "tasks not a list",
+   "content": {
+    "tasks": {
+     "a": 1
+    }
+   },
+   "ok": false,
+   "error": "ValueError"
+  },
+  {
+   "name": "a list",
+   "content": [
+    1,
+    2
+   ],
+   "ok": false,
+   "error": "ValueError"
+  },
+  {
+   "name": "not json",
+   "content": "{oops",
+   "ok": false,
+   "error": "JSONDecodeError"
+  }
+ ],
+ "snapshots": [
+  {
+   "tasks": [
+    {
+     "status": "completed",
+     "file_size": 1000,
+     "downloaded_bytes": 1000,
+     "creator_name": "Bob"
+    },
+    {
+     "status": "failed",
+     "file_size": 3000,
+     "downloaded_bytes": 100,
+     "creator_name": "Alice"
+    },
+    {
+     "status": "downloading",
+     "file_size": 0,
+     "downloaded_bytes": 2048,
+     "creator_name": ""
+    },
+    {
+     "status": "pending",
+     "file_size": 5368709120,
+     "downloaded_bytes": 0,
+     "creator_name": "Alice"
+    },
+    {
+     "status": "cancelled",
+     "file_size": null,
+     "downloaded_bytes": null,
+     "creator_name": null
+    }
+   ],
+   "groups": [
+    {
+     "batchId": "a"
+    },
+    {
+     "batchId": "b"
+    }
+   ],
+   "snapshot": {
+    "_summary": {
+     "title": "Pawchive Downloader Queue State Backup",
+     "app_version": "2.0.4",
+     "exported_at": "2026-11-15 10:00:00",
+     "creators": [
+      "Alice",
+      "Bob"
+     ],
+     "total_batches": 2,
+     "total_files": 5,
+     "completed_files": 1,
+     "pending_files": 3,
+     "failed_files": 1,
+     "overall_progress": "0.0%",
+     "current_saved_data": "3.1 KB",
+     "total_queue_data": "5.00 GB",
+     "destination_directory": "<B>\\dl"
+    },
+    "settings": {
+     "download_dir": "<B>\\dl",
+     "threads": 4,
+     "user_agent": "UA",
+     "subfolder_per_post": true,
+     "date_prefix": false,
+     "file_index_prefix": true
+    },
+    "batches": [
+     {
+      "batchId": "a"
+     },
+     {
+      "batchId": "b"
+     }
+    ],
+    "tasks": [
+     {
+      "status": "completed",
+      "file_size": 1000,
+      "downloaded_bytes": 1000,
+      "creator_name": "Bob"
+     },
+     {
+      "status": "failed",
+      "file_size": 3000,
+      "downloaded_bytes": 100,
+      "creator_name": "Alice"
+     },
+     {
+      "status": "downloading",
+      "file_size": 0,
+      "downloaded_bytes": 2048,
+      "creator_name": ""
+     },
+     {
+      "status": "pending",
+      "file_size": 5368709120,
+      "downloaded_bytes": 0,
+      "creator_name": "Alice"
+     },
+     {
+      "status": "cancelled",
+      "file_size": null,
+      "downloaded_bytes": null,
+      "creator_name": null
+     }
+    ]
+   }
+  },
+  {
+   "tasks": [
+    {
+     "status": "completed",
+     "file_size": 0,
+     "downloaded_bytes": 0,
+     "creator_name": "Zoë"
+    }
+   ],
+   "groups": [],
+   "snapshot": {
+    "_summary": {
+     "title": "Pawchive Downloader Queue State Backup",
+     "app_version": "2.0.4",
+     "exported_at": "2026-11-15 10:00:00",
+     "creators": [
+      "Zoë"
+     ],
+     "total_batches": 0,
+     "total_files": 1,
+     "completed_files": 1,
+     "pending_files": 0,
+     "failed_files": 0,
+     "overall_progress": "100.0%",
+     "current_saved_data": "-",
+     "total_queue_data": "-",
+     "destination_directory": "<B>\\dl"
+    },
+    "settings": {
+     "download_dir": "<B>\\dl",
+     "threads": 4,
+     "user_agent": "UA",
+     "subfolder_per_post": true,
+     "date_prefix": false,
+     "file_index_prefix": true
+    },
+    "batches": [],
+    "tasks": [
+     {
+      "status": "completed",
+      "file_size": 0,
+      "downloaded_bytes": 0,
+      "creator_name": "Zoë"
+     }
+    ]
+   }
+  },
+  {
+   "tasks": [],
+   "groups": [],
+   "snapshot": {
+    "_summary": {
+     "title": "Pawchive Downloader Queue State Backup",
+     "app_version": "2.0.4",
+     "exported_at": "2026-11-15 10:00:00",
+     "creators": [],
+     "total_batches": 0,
+     "total_files": 0,
+     "completed_files": 0,
+     "pending_files": 0,
+     "failed_files": 0,
+     "overall_progress": "0.0%",
+     "current_saved_data": "-",
+     "total_queue_data": "-",
+     "destination_directory": "<B>\\dl"
+    },
+    "settings": {
+     "download_dir": "<B>\\dl",
+     "threads": 4,
+     "user_agent": "UA",
+     "subfolder_per_post": true,
+     "date_prefix": false,
+     "file_index_prefix": true
+    },
+    "batches": [],
+    "tasks": []
+   }
+  }
+ ]
+}

@@ -3210,6 +3210,16 @@ class AppBridge(QObject):
     def _load_recovery_tasks(self, checkpoint: Optional[dict] = None) -> List[DownloadTask]:
         """The files of the crash-recovery journal, checked against what's on disk."""
         checkpoint = checkpoint or self.recovery_manager.load_checkpoint() or {}
+        raw = [t for t in checkpoint.get("tasks", []) or [] if isinstance(t, dict)]
+        r = self._queue_file_call("verify", tasks=raw) if raw else None
+        if r is not None and r[0] and isinstance(r[1], list):
+            out = []
+            for d in r[1]:
+                try:
+                    out.append(self._task_of(d))
+                except Exception:
+                    continue
+            return out
         loaded_tasks: List[DownloadTask] = []
         for t_dict in checkpoint.get("tasks", []) or []:
             try:
@@ -4502,6 +4512,50 @@ class AppBridge(QObject):
         self._queued_links.clear()
         logger.info("Download queue cleared.", category="queue")
 
+    def _queue_snapshot(self, tasks: List[Dict[str, Any]], groups, app_version: str, exported_at: str) -> Dict[str, Any]:
+        """The queue file the export writes: a summary, the settings it was made with, the posts and
+        the files (as DownloadTask.to_dict)."""
+        completed_count = sum(1 for t in tasks if t.get("status") == "completed")
+        failed_count = sum(1 for t in tasks if t.get("status") == "failed")
+        pending_count = sum(1 for t in tasks if t.get("status") in ("pending", "cancelled"))
+        downloading_count = sum(1 for t in tasks if t.get("status") in ("downloading", "retrying"))
+
+        total_bytes_sum = sum(max(int(t.get("file_size") or 0), int(t.get("downloaded_bytes") or 0)) for t in tasks)
+        downloaded_bytes_sum = sum(int(t.get("downloaded_bytes") or 0) for t in tasks)
+        overall_pct = (downloaded_bytes_sum / total_bytes_sum * 100.0) if total_bytes_sum > 0 else (100.0 if completed_count == len(tasks) and tasks else 0.0)
+
+        unique_creators = sorted(list(set(t.get("creator_name") for t in tasks if t.get("creator_name"))))
+
+        snapshot = {
+            "_summary": {
+                "title": "Pawchive Downloader Queue State Backup",
+                "app_version": app_version,
+                "exported_at": exported_at,
+                "creators": unique_creators,
+                "total_batches": len(groups),
+                "total_files": len(tasks),
+                "completed_files": completed_count,
+                "pending_files": pending_count + downloading_count,
+                "failed_files": failed_count,
+                "overall_progress": f"{overall_pct:.1f}%",
+                "current_saved_data": self._queue_model._format_size(downloaded_bytes_sum),
+                "total_queue_data": self._queue_model._format_size(total_bytes_sum),
+                "destination_directory": self._download_dir
+            },
+            "settings": {
+                "download_dir": self._download_dir,
+                "threads": self._threads_count,
+                # (no login cookie: exported files get shared, and the cookie is your login)
+                "user_agent": self._user_agent,
+                "subfolder_per_post": self._subfolder_per_post,
+                "date_prefix": self._date_prefix,
+                "file_index_prefix": self._file_index_prefix
+            },
+            "batches": groups,
+            "tasks": tasks
+        }
+        return snapshot
+
     @Slot()
     def exportQueueState(self):
         """
@@ -4537,54 +4591,25 @@ class AppBridge(QObject):
 
         def _write():
             try:
-                completed_count = sum(1 for t in all_tasks if t.status == "completed")
-                failed_count = sum(1 for t in all_tasks if t.status == "failed")
-                pending_count = sum(1 for t in all_tasks if t.status in ("pending", "cancelled"))
-                downloading_count = sum(1 for t in all_tasks if t.status in ("downloading", "retrying"))
-
-                total_bytes_sum = sum(max(t.file_size, t.downloaded_bytes) for t in all_tasks)
-                downloaded_bytes_sum = sum(t.downloaded_bytes for t in all_tasks)
-                overall_pct = (downloaded_bytes_sum / total_bytes_sum * 100.0) if total_bytes_sum > 0 else (100.0 if completed_count == len(all_tasks) and all_tasks else 0.0)
-
-                unique_creators = sorted(list(set(t.creator_name for t in all_tasks if t.creator_name)))
                 try:
                     from core.path_utils import get_base_dir
                     with open(os.path.join(get_base_dir(), "version.json"), encoding="utf-8") as _vf:
                         app_version = str(json.load(_vf).get("version") or "")
                 except Exception:
                     app_version = ""
-
-                snapshot = {
-                    "_summary": {
-                        "title": "Pawchive Downloader Queue State Backup",
-                        "app_version": app_version,
-                        "exported_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                        "creators": unique_creators,
-                        "total_batches": len(groups),
-                        "total_files": len(all_tasks),
-                        "completed_files": completed_count,
-                        "pending_files": pending_count + downloading_count,
-                        "failed_files": failed_count,
-                        "overall_progress": f"{overall_pct:.1f}%",
-                        "current_saved_data": self._queue_model._format_size(downloaded_bytes_sum),
-                        "total_queue_data": self._queue_model._format_size(total_bytes_sum),
-                        "destination_directory": self._download_dir
-                    },
-                    "settings": {
-                        "download_dir": self._download_dir,
-                        "threads": self._threads_count,
-                        # (no login cookie: exported files get shared, and the cookie is your login)
-                        "user_agent": self._user_agent,
-                        "subfolder_per_post": self._subfolder_per_post,
-                        "date_prefix": self._date_prefix,
-                        "file_index_prefix": self._file_index_prefix
-                    },
-                    "batches": groups,
-                    "tasks": [t.to_dict() for t in all_tasks]
-                }
-
-                with open(save_path, "w", encoding="utf-8") as f:
-                    json.dump(snapshot, f, indent=2, ensure_ascii=False)
+                task_dicts = [t.to_dict() for t in all_tasks]
+                exported_at = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                r = self._queue_file_call("export", path=save_path, tasks=task_dicts, groups=groups, app_version=app_version,
+                                          exported_at=exported_at, settings={
+                                              "download_dir": self._download_dir, "threads": self._threads_count,
+                                              "user_agent": self._user_agent, "subfolder_per_post": self._subfolder_per_post,
+                                              "date_prefix": self._date_prefix, "file_index_prefix": self._file_index_prefix})
+                if r is not None and not r[0]:
+                    raise OSError(str(r[1]))
+                if r is None:
+                    snapshot = self._queue_snapshot(task_dicts, groups, app_version, exported_at)
+                    with open(save_path, "w", encoding="utf-8") as f:
+                        json.dump(snapshot, f, indent=2, ensure_ascii=False)
 
                 logger.success(f"Queue snapshot exported successfully to: {save_path}", category="session")
                 self.exportCompleted.emit(save_path, was_downloading)
@@ -4597,13 +4622,83 @@ class AppBridge(QObject):
 
         threading.Thread(target=_write, name="QueueExport", daemon=True).start()
 
+    def _queue_file_call(self, op: str, **args):
+        """(True, answer) from the engine's queue file (src-tauri/src/downloader/queue_file.rs),
+        (False, error) when it refused, or None when it can't be asked"""
+        from services import rust_queue
+        if not rust_queue.available():
+            return None
+        link = rust_queue.shared_link()
+        if not link.connect():
+            return None
+        return link.call("queue_file", json.loads(json.dumps(dict(args, op=op), default=str)))
+
+    @staticmethod
+    def _task_of(d: Dict[str, Any]) -> DownloadTask:
+        """A queue file's or the journal's file, as the engine left it"""
+        task = DownloadTask.from_dict(d)
+        if d.get("progress_pct") is not None:
+            task.progress_pct = d["progress_pct"]
+        return task
+
+    def _read_queue_file(self, file_path: str) -> List[DownloadTask]:
+        """An exported queue file's files, their paths made safe (see _safe_import_path) and checked
+        against the disk. ValueError (or the reading's error) when it can't be used."""
+        import json
+        r = self._queue_file_call("read", path=file_path, download_dir=self._download_dir or "",
+                                  roots=self._allowed_download_roots()[1:])
+        if r is not None:
+            ok, v = r
+            if not ok:
+                raise ValueError(str(v))
+            return [self._task_of(d) for d in v or [] if isinstance(d, dict)]
+        with open(file_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        raw_tasks = data.get("tasks", []) if isinstance(data, dict) else []
+        if not isinstance(raw_tasks, list) or not raw_tasks:
+            raise ValueError("The selected JSON file does not contain a valid 'tasks' list.")
+
+        # Where the files were meant to go on the computer that exported the queue
+        old_root = ""
+        if isinstance(data.get("settings"), dict):
+            old_root = str(data["settings"].get("download_dir") or "")
+        if not old_root and isinstance(data.get("_summary"), dict):
+            old_root = str(data["_summary"].get("destination_directory") or "")
+
+        loaded_tasks: List[DownloadTask] = []
+        moved_inside = 0
+        skipped_links = 0
+        for t_dict in raw_tasks:
+            if not isinstance(t_dict, dict):
+                continue
+            task = DownloadTask.from_dict(t_dict)
+            if not re.match(r"^(https?|tg)://", task.url or "", re.IGNORECASE):
+                skipped_links += 1
+                continue
+            safe_path, was_moved = self._safe_import_path(task.target_path, old_root)
+            if not safe_path:
+                skipped_links += 1
+                continue
+            task.target_path = safe_path
+            moved_inside += int(was_moved)
+            self._verify_task_on_disk(task)
+            loaded_tasks.append(task)
+        if moved_inside:
+            logger.warning(
+                f"{moved_inside} file(s) in the imported queue pointed outside your download folders; "
+                f"they'll be saved inside {self._download_dir} instead.", category="session")
+        if skipped_links:
+            logger.warning(f"{skipped_links} entr(y/ies) in the imported queue had no usable link and were left out.",
+                           category="session")
+        return loaded_tasks
+
     @Slot(str)
     def importQueueState(self, merge_mode: str = "merge"):
         """
         Loads a saved queue snapshot file, verifies existing files on disk,
         and merges or replaces the current queue.
         """
-        import json
         file_path, _ = QFileDialog.getOpenFileName(
             None,
             "Import Queue State Snapshot",
@@ -4618,45 +4713,7 @@ class AppBridge(QObject):
         # queue file froze the window); the queue itself changes on the window thread
         def _read():
             try:
-                with open(file_path, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-
-                raw_tasks = data.get("tasks", []) if isinstance(data, dict) else []
-                if not isinstance(raw_tasks, list) or not raw_tasks:
-                    raise ValueError("The selected JSON file does not contain a valid 'tasks' list.")
-
-                # Where the files were meant to go on the computer that exported the queue
-                old_root = ""
-                if isinstance(data.get("settings"), dict):
-                    old_root = str(data["settings"].get("download_dir") or "")
-                if not old_root and isinstance(data.get("_summary"), dict):
-                    old_root = str(data["_summary"].get("destination_directory") or "")
-
-                loaded_tasks: List[DownloadTask] = []
-                moved_inside = 0
-                skipped_links = 0
-                for t_dict in raw_tasks:
-                    if not isinstance(t_dict, dict):
-                        continue
-                    task = DownloadTask.from_dict(t_dict)
-                    if not re.match(r"^(https?|tg)://", task.url or "", re.IGNORECASE):
-                        skipped_links += 1
-                        continue
-                    safe_path, was_moved = self._safe_import_path(task.target_path, old_root)
-                    if not safe_path:
-                        skipped_links += 1
-                        continue
-                    task.target_path = safe_path
-                    moved_inside += int(was_moved)
-                    self._verify_task_on_disk(task)
-                    loaded_tasks.append(task)
-                if moved_inside:
-                    logger.warning(
-                        f"{moved_inside} file(s) in the imported queue pointed outside your download folders; "
-                        f"they'll be saved inside {self._download_dir} instead.", category="session")
-                if skipped_links:
-                    logger.warning(f"{skipped_links} entr(y/ies) in the imported queue had no usable link and were left out.",
-                                   category="session")
+                loaded_tasks = self._read_queue_file(file_path)
             except Exception as e:
                 logger.error(f"Failed to import queue state: {e}", category="session")
                 self.importFailed.emit(str(e))

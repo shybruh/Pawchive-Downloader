@@ -178,6 +178,14 @@ fn write_value(v: &Value, indent: usize, out: &mut String) {
     }
 }
 
+/// Any value as Python's json.dump(…, indent=2, ensure_ascii=False) writes it to a file opened in
+/// text mode (Windows line endings on Windows)
+pub fn py_json_file(v: &Value) -> String {
+    let mut out = String::new();
+    write_value(v, 0, &mut out);
+    if cfg!(windows) { out.replace('\n', "\r\n") } else { out }
+}
+
 /// The text settings.json gets for these settings
 pub fn text_of(settings: &Map<String, Value>) -> String {
     let kept: Map<String, Value> = settings.iter().filter(|(k, _)| !NEVER_SAVED.contains(&k.as_str())).map(|(k, v)| (k.clone(), v.clone())).collect();
