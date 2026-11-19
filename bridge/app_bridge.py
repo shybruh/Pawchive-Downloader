@@ -4030,7 +4030,16 @@ class AppBridge(QObject):
         """
         Parses multiple URLs from a file path or pasted multi-line text and queues them.
         """
-        if os.path.exists(input_text_or_path):
+        # The links and what each stands for, read by the engine (src-tauri/src/downloader/batch.rs)
+        identities = {}
+        r = self._engine_call("batch", op="links", input=input_text_or_path or "")
+        if r is not None and r[0] and isinstance(r[1], dict):
+            if r[1].get("error"):
+                logger.error(r[1]["error"], category="batch")
+                return 0
+            urls = list(r[1].get("urls") or [])
+            identities = {x["url"]: x.get("identity") for x in r[1].get("links") or [] if isinstance(x, dict)}
+        elif os.path.exists(input_text_or_path):
             urls, err = BatchLoader.load_urls_from_file(input_text_or_path)
             if err:
                 logger.error(err, category="batch")
@@ -4048,7 +4057,9 @@ class AppBridge(QObject):
             if parsed.is_valid and self._refuse_if_disabled(u):
                 continue
             if parsed.is_valid:
-                link_type, identity_key, parent_artist_key, display_name = self._get_link_identity(parsed)
+                ident = identities.get(u)
+                link_type, identity_key, parent_artist_key, display_name = (
+                    ident if isinstance(ident, list) and len(ident) == 4 else self._get_link_identity(parsed))
                 if identity_key in self._queued_links:
                     logger.warning(f"Skipping duplicate {link_type}: {display_name} is already in queue.", category="batch")
                     continue
@@ -4064,6 +4075,66 @@ class AppBridge(QObject):
             else:
                 logger.warning(f"Skipped invalid URL in batch: {u}", category="batch")
         return len(urls)
+
+    def _failed_report_text(self, tasks_to_export, export_date: str) -> str:
+        """The failed files' report: each file with its post, links, destination and error, then the
+        download links and the post links alone."""
+        lines = [
+            "=" * 80,
+            "Pawchive Downloader — Failed Downloads Manual Inspection & Links Export",
+            f"Export Date: {export_date}",
+            f"Total Failed Tasks Exported: {len(tasks_to_export)}",
+            "=" * 80,
+            "",
+        ]
+
+        for idx, t in enumerate(tasks_to_export, 1):
+            p_url = getattr(t, "post_url", "") or ""
+            if not p_url and t.service and t.post_id:
+                p_url = f"https://pawchive.pw/{t.service}/user/{t.creator_name}/post/{t.post_id}"
+
+            lines.append(f"[{idx}] File: {t.filename}")
+            lines.append(f"    File Size: {self._queue_model._format_size(t.file_size)}")
+            lines.append(f"    Post Title: {t.post_title or 'Untitled'}")
+            lines.append(f"    Post ID: {t.post_id or 'N/A'}")
+            lines.append(f"    Creator: {t.creator_name or 'Unknown'} [{t.service or 'N/A'}]")
+            lines.append(f"    Post Link: {p_url or 'N/A'}")
+            lines.append(f"    Direct Download Link: {t.url}")
+            lines.append(f"    Target Destination: {t.target_path}")
+            lines.append(f"    Error Reason: {t.error_msg or 'Download failed'}")
+            lines.append(f"    Retries Attempted: {getattr(t, 'retry_count', 0)}")
+            if getattr(t, "fallback_urls", None):
+                lines.append(f"    Alternative Mirror URLs:")
+                for fb in t.fallback_urls[:3]:
+                    lines.append(f"      - {fb}")
+            lines.append("")
+
+        lines.extend([
+            "=" * 80,
+            "RAW DIRECT DOWNLOAD URLS (For curl / wget / browser / download manager):",
+            "=" * 80,
+        ])
+        for t in tasks_to_export:
+            if t.url:
+                lines.append(t.url)
+
+        lines.extend([
+            "",
+            "=" * 80,
+            "RAW CANONICAL POST URLS (For browser inspection):",
+            "=" * 80,
+        ])
+        post_urls_seen = set()
+        for t in tasks_to_export:
+            p_url = getattr(t, "post_url", "") or ""
+            if not p_url and t.service and t.post_id:
+                p_url = f"https://pawchive.pw/{t.service}/user/{t.creator_name}/post/{t.post_id}"
+            if p_url and p_url not in post_urls_seen:
+                post_urls_seen.add(p_url)
+                lines.append(p_url)
+
+        lines.append("")
+        return "\n".join(lines)
 
     @Slot(list, result=str)
     def exportFailedTasks(self, selected_file_ids: list = None) -> str:
@@ -4099,64 +4170,14 @@ class AppBridge(QObject):
             return ""
 
         try:
-            lines = [
-                "=" * 80,
-                "Pawchive Downloader — Failed Downloads Manual Inspection & Links Export",
-                f"Export Date: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-                f"Total Failed Tasks Exported: {len(tasks_to_export)}",
-                "=" * 80,
-                "",
-            ]
-
-            for idx, t in enumerate(tasks_to_export, 1):
-                p_url = getattr(t, "post_url", "") or ""
-                if not p_url and t.service and t.post_id:
-                    p_url = f"https://pawchive.pw/{t.service}/user/{t.creator_name}/post/{t.post_id}"
-
-                lines.append(f"[{idx}] File: {t.filename}")
-                lines.append(f"    File Size: {self._queue_model._format_size(t.file_size)}")
-                lines.append(f"    Post Title: {t.post_title or 'Untitled'}")
-                lines.append(f"    Post ID: {t.post_id or 'N/A'}")
-                lines.append(f"    Creator: {t.creator_name or 'Unknown'} [{t.service or 'N/A'}]")
-                lines.append(f"    Post Link: {p_url or 'N/A'}")
-                lines.append(f"    Direct Download Link: {t.url}")
-                lines.append(f"    Target Destination: {t.target_path}")
-                lines.append(f"    Error Reason: {t.error_msg or 'Download failed'}")
-                lines.append(f"    Retries Attempted: {getattr(t, 'retry_count', 0)}")
-                if getattr(t, "fallback_urls", None):
-                    lines.append(f"    Alternative Mirror URLs:")
-                    for fb in t.fallback_urls[:3]:
-                        lines.append(f"      - {fb}")
-                lines.append("")
-
-            lines.extend([
-                "=" * 80,
-                "RAW DIRECT DOWNLOAD URLS (For curl / wget / browser / download manager):",
-                "=" * 80,
-            ])
-            for t in tasks_to_export:
-                if t.url:
-                    lines.append(t.url)
-
-            lines.extend([
-                "",
-                "=" * 80,
-                "RAW CANONICAL POST URLS (For browser inspection):",
-                "=" * 80,
-            ])
-            post_urls_seen = set()
-            for t in tasks_to_export:
-                p_url = getattr(t, "post_url", "") or ""
-                if not p_url and t.service and t.post_id:
-                    p_url = f"https://pawchive.pw/{t.service}/user/{t.creator_name}/post/{t.post_id}"
-                if p_url and p_url not in post_urls_seen:
-                    post_urls_seen.add(p_url)
-                    lines.append(p_url)
-
-            lines.append("")
-
-            with open(save_path, "w", encoding="utf-8") as f:
-                f.write("\n".join(lines))
+            export_date = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            r = self._engine_call("batch", op="failed_report", path=save_path, export_date=export_date,
+                                  tasks=[t.to_dict() for t in tasks_to_export])
+            if r is not None and not r[0]:
+                raise OSError(str(r[1]))
+            if r is None:
+                with open(save_path, "w", encoding="utf-8") as f:
+                    f.write(self._failed_report_text(tasks_to_export, export_date))
 
             logger.success(f"📤 Exported {len(tasks_to_export)} failed link(s) to: {save_path}", category="session")
             return save_path
@@ -4622,16 +4643,20 @@ class AppBridge(QObject):
 
         threading.Thread(target=_write, name="QueueExport", daemon=True).start()
 
-    def _queue_file_call(self, op: str, **args):
-        """(True, answer) from the engine's queue file (src-tauri/src/downloader/queue_file.rs),
-        (False, error) when it refused, or None when it can't be asked"""
+    def _engine_call(self, fn: str, **args):
+        """(True, answer) from one of the engine's calls, (False, error) when it refused, or None
+        when it can't be asked"""
         from services import rust_queue
         if not rust_queue.available():
             return None
         link = rust_queue.shared_link()
         if not link.connect():
             return None
-        return link.call("queue_file", json.loads(json.dumps(dict(args, op=op), default=str)))
+        return link.call(fn, json.loads(json.dumps(args, default=str)))
+
+    def _queue_file_call(self, op: str, **args):
+        """The engine's queue file (src-tauri/src/downloader/queue_file.rs): see _engine_call"""
+        return self._engine_call("queue_file", op=op, **args)
 
     @staticmethod
     def _task_of(d: Dict[str, Any]) -> DownloadTask:

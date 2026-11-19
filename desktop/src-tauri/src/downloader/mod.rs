@@ -5,6 +5,7 @@
 #![allow(dead_code)] // used once the Rust downloader takes over from the Python one
 
 pub mod albums;
+pub mod batch;
 pub mod cloud;
 pub mod gdrive;
 pub mod extract;

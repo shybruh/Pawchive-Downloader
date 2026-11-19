@@ -1,0 +1,343 @@
+{
+ "reports": [
+  {
+   "tasks": [
+    {
+     "url": "https://dl.test/0/a.jpg",
+     "target_path": "D:\\dl\\Alice\\a.jpg",
+     "filename": "a.jpg",
+     "post_title": "Title A",
+     "creator_name": "Alice",
+     "service": "patreon",
+     "post_id": "11",
+     "file_id": "f0",
+     "file_size": 1500,
+     "downloaded_bytes": 0,
+     "status": "pending",
+     "error_msg": "HTTP 404",
+     "retry_count": 2,
+     "is_ytdlp": false,
+     "is_telegram": false,
+     "telegram_channel_id": "",
+     "telegram_message_id": 0,
+     "batch_id": "patreon_Alice_11",
+     "post_url": "",
+     "post_date": "",
+     "user_id": "",
+     "expected_sha256": "",
+     "fallback_urls": [
+      "https://m1/a",
+      "https://m2/a",
+      "https://m3/a",
+      "https://m4/a"
+     ],
+     "used_preview": false,
+     "options": null
+    },
+    {
+     "url": "https://dl.test/1/b.mp4",
+     "target_path": "D:\\dl\\x\\b.mp4",
+     "filename": "b.mp4",
+     "post_title": "",
+     "creator_name": "",
+     "service": "fanbox",
+     "post_id": "22",
+     "file_id": "f1",
+     "file_size": 0,
+     "downloaded_bytes": 0,
+     "status": "pending",
+     "error_msg": "",
+     "retry_count": 0,
+     "is_ytdlp": false,
+     "is_telegram": false,
+     "telegram_channel_id": "",
+     "telegram_message_id": 0,
+     "batch_id": "fanbox__22",
+     "post_url": "https://custom/post/22",
+     "post_date": "",
+     "user_id": "",
+     "expected_sha256": "",
+     "fallback_urls": [],
+     "used_preview": false,
+     "options": null
+    },
+    {
+     "url": "",
+     "target_path": "D:\\dl\\Bob\\c.zip",
+     "filename": "c.zip",
+     "post_title": "T",
+     "creator_name": "Bob",
+     "service": "",
+     "post_id": "",
+     "file_id": "f2",
+     "file_size": 5368709120,
+     "downloaded_bytes": 0,
+     "status": "pending",
+     "error_msg": "Timeout",
+     "retry_count": 5,
+     "is_ytdlp": false,
+     "is_telegram": false,
+     "telegram_channel_id": "",
+     "telegram_message_id": 0,
+     "batch_id": "Bob",
+     "post_url": "",
+     "post_date": "",
+     "user_id": "",
+     "expected_sha256": "",
+     "fallback_urls": [],
+     "used_preview": false,
+     "options": null
+    },
+    {
+     "url": "https://dl.test/3/d.png",
+     "target_path": "D:\\dl\\Alice\\d.png",
+     "filename": "d.png",
+     "post_title": "Title A",
+     "creator_name": "Alice",
+     "service": "patreon",
+     "post_id": "11",
+     "file_id": "f3",
+     "file_size": 2048,
+     "downloaded_bytes": 0,
+     "status": "pending",
+     "error_msg": "HTTP 500",
+     "retry_count": 1,
+     "is_ytdlp": false,
+     "is_telegram": false,
+     "telegram_channel_id": "",
+     "telegram_message_id": 0,
+     "batch_id": "patreon_Alice_11",
+     "post_url": "",
+     "post_date": "",
+     "user_id": "",
+     "expected_sha256": "",
+     "fallback_urls": [],
+     "used_preview": false,
+     "options": null
+    },
+    {
+     "url": "https://dl.test/4/日本.gif",
+     "target_path": "D:\\dl\\Zoë\\日本.gif",
+     "filename": "日本.gif",
+     "post_title": "日本語",
+     "creator_name": "Zoë",
+     "service": "onlyfans",
+     "post_id": "x",
+     "file_id": "f4",
+     "file_size": 10,
+     "downloaded_bytes": 0,
+     "status": "pending",
+     "error_msg": null,
+     "retry_count": 0,
+     "is_ytdlp": false,
+     "is_telegram": false,
+     "telegram_channel_id": "",
+     "telegram_message_id": 0,
+     "batch_id": "onlyfans_Zoë_x",
+     "post_url": "",
+     "post_date": "",
+     "user_id": "",
+     "expected_sha256": "",
+     "fallback_urls": [
+      "https://only/1"
+     ],
+     "used_preview": false,
+     "options": null
+    }
+   ],
+   "text": "================================================================================\nPawchive Downloader — Failed Downloads Manual Inspection & Links Export\nExport Date: 2026-11-19 12:00:00\nTotal Failed Tasks Exported: 5\n================================================================================\n\n[1] File: a.jpg\n    File Size: 1.5 KB\n    Post Title: Title A\n    Post ID: 11\n    Creator: Alice [patreon]\n    Post Link: https://pawchive.pw/patreon/user/Alice/post/11\n    Direct Download Link: https://dl.test/0/a.jpg\n    Target Destination: D:\\dl\\Alice\\a.jpg\n    Error Reason: HTTP 404\n    Retries Attempted: 2\n    Alternative Mirror URLs:\n      - https://m1/a\n      - https://m2/a\n      - https://m3/a\n\n[2] File: b.mp4\n    File Size: -\n    Post Title: Untitled\n    Post ID: 22\n    Creator: Unknown [fanbox]\n    Post Link: https://custom/post/22\n    Direct Download Link: https://dl.test/1/b.mp4\n    Target Destination: D:\\dl\\x\\b.mp4\n    Error Reason: Download failed\n    Retries Attempted: 0\n\n[3] File: c.zip\n    File Size: 5.00 GB\n    Post Title: T\n    Post ID: N/A\n    Creator: Bob [N/A]\n    Post Link: N/A\n    Direct Download Link: \n    Target Destination: D:\\dl\\Bob\\c.zip\n    Error Reason: Timeout\n    Retries Attempted: 5\n\n[4] File: d.png\n    File Size: 2.0 KB\n    Post Title: Title A\n    Post ID: 11\n    Creator: Alice [patreon]\n    Post Link: https://pawchive.pw/patreon/user/Alice/post/11\n    Direct Download Link: https://dl.test/3/d.png\n    Target Destination: D:\\dl\\Alice\\d.png\n    Error Reason: HTTP 500\n    Retries Attempted: 1\n\n[5] File: 日本.gif\n    File Size: 10 B\n    Post Title: 日本語\n    Post ID: x\n    Creator: Zoë [onlyfans]\n    Post Link: https://pawchive.pw/onlyfans/user/Zoë/post/x\n    Direct Download Link: https://dl.test/4/日本.gif\n    Target Destination: D:\\dl\\Zoë\\日本.gif\n    Error Reason: Download failed\n    Retries Attempted: 0\n    Alternative Mirror URLs:\n      - https://only/1\n\n================================================================================\nRAW DIRECT DOWNLOAD URLS (For curl / wget / browser / download manager):\n================================================================================\nhttps://dl.test/0/a.jpg\nhttps://dl.test/1/b.mp4\nhttps://dl.test/3/d.png\nhttps://dl.test/4/日本.gif\n\n================================================================================\nRAW CANONICAL POST URLS (For browser inspection):\n================================================================================\nhttps://pawchive.pw/patreon/user/Alice/post/11\nhttps://custom/post/22\nhttps://pawchive.pw/onlyfans/user/Zoë/post/x\n"
+  },
+  {
+   "tasks": [
+    {
+     "url": "https://dl.test/0/a.jpg",
+     "target_path": "D:\\dl\\Alice\\a.jpg",
+     "filename": "a.jpg",
+     "post_title": "Title A",
+     "creator_name": "Alice",
+     "service": "patreon",
+     "post_id": "11",
+     "file_id": "f0",
+     "file_size": 1500,
+     "downloaded_bytes": 0,
+     "status": "pending",
+     "error_msg": "HTTP 404",
+     "retry_count": 2,
+     "is_ytdlp": false,
+     "is_telegram": false,
+     "telegram_channel_id": "",
+     "telegram_message_id": 0,
+     "batch_id": "patreon_Alice_11",
+     "post_url": "",
+     "post_date": "",
+     "user_id": "",
+     "expected_sha256": "",
+     "fallback_urls": [
+      "https://m1/a",
+      "https://m2/a",
+      "https://m3/a",
+      "https://m4/a"
+     ],
+     "used_preview": false,
+     "options": null
+    }
+   ],
+   "text": "================================================================================\nPawchive Downloader — Failed Downloads Manual Inspection & Links Export\nExport Date: 2026-11-19 12:00:00\nTotal Failed Tasks Exported: 1\n================================================================================\n\n[1] File: a.jpg\n    File Size: 1.5 KB\n    Post Title: Title A\n    Post ID: 11\n    Creator: Alice [patreon]\n    Post Link: https://pawchive.pw/patreon/user/Alice/post/11\n    Direct Download Link: https://dl.test/0/a.jpg\n    Target Destination: D:\\dl\\Alice\\a.jpg\n    Error Reason: HTTP 404\n    Retries Attempted: 2\n    Alternative Mirror URLs:\n      - https://m1/a\n      - https://m2/a\n      - https://m3/a\n\n================================================================================\nRAW DIRECT DOWNLOAD URLS (For curl / wget / browser / download manager):\n================================================================================\nhttps://dl.test/0/a.jpg\n\n================================================================================\nRAW CANONICAL POST URLS (For browser inspection):\n================================================================================\nhttps://pawchive.pw/patreon/user/Alice/post/11\n"
+  },
+  {
+   "tasks": [],
+   "text": "================================================================================\nPawchive Downloader — Failed Downloads Manual Inspection & Links Export\nExport Date: 2026-11-19 12:00:00\nTotal Failed Tasks Exported: 0\n================================================================================\n\n================================================================================\nRAW DIRECT DOWNLOAD URLS (For curl / wget / browser / download manager):\n================================================================================\n\n================================================================================\nRAW CANONICAL POST URLS (For browser inspection):\n================================================================================\n"
+  }
+ ],
+ "texts": [
+  {
+   "text": "",
+   "urls": []
+  },
+  {
+   "text": "https://cum.st/patreon/user/1\nhttps://cum.st/patreon/user/1\n  # a comment https://x/skip\n// another https://x/skip2\n",
+   "urls": [
+    "https://cum.st/patreon/user/1"
+   ]
+  },
+  {
+   "text": "see https://kemono.cr/fanbox/user/9/post/7. and (https://x.test/a?b=1&c=2), \"https://q.test/z\" <https://angle.test/p>",
+   "urls": [
+    "https://kemono.cr/fanbox/user/9/post/7"
+   ]
+  },
+  {
+   "text": "nhentai.net/g/12345\n//saint2.su/embed/abc\n  saint2.su/v/x  \nplain words\nhttp://insecure.test/x!?\n",
+   "urls": [
+    "https://nhentai.net/g/12345",
+    "https://saint2.su/v/x",
+    "http://insecure.test/x"
+   ]
+  },
+  {
+   "text": "a\r\nhttps://crlf.test/1\rhttps://cr.test/2\u000bhttps://vt.test/3\fhttps://ff.test/4\u001chttps://fs.test/5https://nel.test/6 https://ls.test/7 https://ps.test/8",
+   "urls": [
+    "https://crlf.test/1",
+    "https://cr.test/2",
+    "https://vt.test/3",
+    "https://ff.test/4",
+    "https://fs.test/5",
+    "https://nel.test/6",
+    "https://ls.test/7",
+    "https://ps.test/8"
+   ]
+  },
+  {
+   "text": "﻿https://bom.test/1\n　https://wide-space.test/2　\nHTTPS://UPPER.test/3\nhttps://x.test/日本語/パス\n",
+   "urls": [
+    "https://bom.test/1",
+    "https://wide-space.test/2",
+    "https://x.test/日本語/パス"
+   ]
+  },
+  {
+   "text": "https://end.test/a.,;!?'\")>]}\nhttps://mid.test/a)b\n",
+   "urls": [
+    "https://end.test/a",
+    "https://mid.test/a)b"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "url": "https://cum.st/patreon/user/123",
+   "valid": true,
+   "identity": [
+    "artist",
+    "artist:patreon:123",
+    null,
+    "artist 123 (patreon)"
+   ]
+  },
+  {
+   "url": "https://cum.st/patreon/user/123/post/456",
+   "valid": true,
+   "identity": [
+    "post",
+    "post:patreon:123:456",
+    "artist:patreon:123",
+    "post 456 (patreon / user 123)"
+   ]
+  },
+  {
+   "url": "https://kemono.cr/Fanbox/user/AbC",
+   "valid": true,
+   "identity": [
+    "artist",
+    "artist:fanbox:abc",
+    null,
+    "artist AbC (fanbox)"
+   ]
+  },
+  {
+   "url": "https://pawchive.pw/onlyfans/user/405309258/post/2692395466",
+   "valid": true,
+   "identity": [
+    "post",
+    "post:onlyfans:405309258:2692395466",
+    "artist:onlyfans:405309258",
+    "post 2692395466 (onlyfans / user 405309258)"
+   ]
+  },
+  {
+   "url": "https://bunkr.cr/a/XyZ1",
+   "valid": true,
+   "identity": [
+    "external",
+    "bunkr:XyZ1",
+    null,
+    "Bunkr (XyZ1)"
+   ]
+  },
+  {
+   "url": "https://www.erome.com/a/AbCd",
+   "valid": true,
+   "identity": [
+    "external",
+    "erome:AbCd",
+    null,
+    "Erome (AbCd)"
+   ]
+  },
+  {
+   "url": "https://nhentai.net/g/12345/",
+   "valid": true,
+   "identity": [
+    "external",
+    "nhentai:12345",
+    null,
+    "Nhentai (12345)"
+   ]
+  },
+  {
+   "url": "https://t.me/somechannel/77",
+   "valid": true,
+   "identity": [
+    "external",
+    "telegram:77",
+    null,
+    "Telegram (77)"
+   ]
+  },
+  {
+   "url": "https://cum.st/fansly/user/9/dms",
+   "valid": true,
+   "identity": [
+    "artist",
+    "artist:fansly:9",
+    null,
+    "artist 9 (fansly)"
+   ]
+  },
+  {
+   "url": "not a link",
+   "valid": false,
+   "identity": null
+  }
+ ]
+}

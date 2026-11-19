@@ -856,6 +856,7 @@ fn handle(msg: &Value) {
                 "link_queued" => super::scan::queued(args),
                 "settings" => crate::settings::call(args),
                 "queue_file" => super::queue_file::call(args),
+                "batch" => super::batch::call(args),
                 "cloud_download" => super::cloud::call(id, args),
                 "vault" => crate::vault::call(id, args),
                 "decompress" => crate::decompress::call(id, args),
