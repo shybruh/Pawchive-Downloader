@@ -74,6 +74,9 @@ pub struct Task {
     /// The queue's name for this file (the app's own task object)
     #[serde(default)]
     pub key: String,
+    /// A cloud link's details (cloud_task.rs: its post, creator, folder)
+    #[serde(default, skip_serializing_if = "Value::is_null")]
+    pub cloud: Value,
 }
 
 impl Task {
@@ -822,6 +825,7 @@ pub fn build(posts: &[Value], o: &Options, r: &Request, ctx: &dyn Lookups) -> Pl
                 telegram_channel_id: Value::Null,
                 telegram_message_id: Value::Null,
                 key: String::new(),
+                cloud: Value::Null,
             });
         }
 

@@ -110,6 +110,11 @@ pub trait Hooks: Send + Sync {
     fn ytdlp(&self) -> Option<(String, String)> {
         None
     }
+    /// Cloud links (MEGA, Drive, Dropbox, GoFile): (GoFile Premium's token, the download folder)
+    /// when the engine downloads them (cloud_task.rs); None: the app does
+    fn cloud(&self) -> Option<(String, String)> {
+        None
+    }
     /// Embedded videos (yt-dlp) and Telegram files: downloaded by the app
     fn special(&self, _c: &Cell, _o: &Options, _ctl: &Ctl) -> (bool, String) {
         (false, "This kind of file can't be downloaded here".into())
@@ -401,6 +406,11 @@ pub fn download(c: &Cell, o: &Options, hooks: &dyn Hooks, ctl: &Ctl) -> (bool, S
         return (false, "Cancelled".into());
     }
 
+    if super::cloud_task::platform_of(&task.url).is_some() {
+        if let Some((token, download_dir)) = hooks.cloud() {
+            return super::cloud_task::fetch(c, o, ctl, hooks, &download_dir, &token);
+        }
+    }
     if task.is_ytdlp {
         if let Some((exe, browser)) = hooks.ytdlp() {
             return super::ytdlp::fetch(c, o, ctl, hooks, &exe, &browser);

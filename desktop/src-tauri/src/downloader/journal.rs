@@ -387,6 +387,7 @@ pub fn task_from_dict(d: &Value) -> Option<(Task, State, Option<Arc<Options>>)> 
         telegram_channel_id: json!(s("telegram_channel_id")),
         telegram_message_id: json!(n("telegram_message_id")),
         key: String::new(),
+        cloud: d.get("cloud").filter(|c| c.is_object()).cloned().unwrap_or(Value::Null),
     };
     let status = s("status");
     let st = State {

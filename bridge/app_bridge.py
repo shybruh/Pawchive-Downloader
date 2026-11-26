@@ -288,6 +288,11 @@ class AppBridge(QObject):
             # The Rust part of the bridge (src-tauri/src/bridge/) asks for the download folder
             rust_queue.shared_link().handlers["download_dir"] = lambda args: self._download_dir or ""
 
+            def _cloud_answer(args):
+                from core.auth_manager import auth_manager
+                return [auth_manager.get_credential("gofile", "token") or "", self._download_dir or ""]
+            rust_queue.shared_link().handlers["cloud"] = _cloud_answer
+
             # Where Windows drives are on Linux (settings.json's "windows_drive_mount"), for the
             # engine's translation of paths saved on the other system (src-tauri/src/path_translation.rs)
             def _mount_pattern():
@@ -3777,8 +3782,19 @@ class AppBridge(QObject):
         if not tasks:
             logger.info("Those links are already in the queue.", category="downloader")
             return
+        if self._engine_runs_cloud():
+            # (in the engine's queue like any file: pause, Stop, retry and the speed limit as for files)
+            self._appendTasksSignal.emit(tasks)
+            self.downloader.append_tasks(tasks, options=self._get_filter_options(), cookie_str=self._cookie_string)
+            return
         self._handle_append_tasks(tasks)
         self._run_cloud_tasks(tasks)
+
+    @staticmethod
+    def _engine_runs_cloud() -> bool:
+        """The engine's queue downloads cloud links (else they run here, PAWCHIVE_PYTHON_CLOUD=1)"""
+        from services import rust_queue
+        return rust_queue.available() and os.environ.get("PAWCHIVE_PYTHON_CLOUD", "") != "1"
 
     @staticmethod
     def _make_cloud_task(url: str, item: dict, record: dict, base_dir: str) -> DownloadTask:
@@ -3952,6 +3968,8 @@ class AppBridge(QObject):
     def _retry_cloud(self, keys: Optional[list] = None, include_cancelled: bool = True, batch_id: str = "") -> int:
         """Retries failed cloud rows (keys: the Retry list's names; None: all of them). The file
         downloader skips these rows, so they're restarted here."""
+        if self._engine_runs_cloud():
+            return 0            # (the engine's retries take its cloud rows too)
         statuses = ("failed", "cancelled") if include_cancelled else ("failed",)
         wanted = set(keys) if keys is not None else None
         tasks = [t for t in self._queue_model.getTasks()

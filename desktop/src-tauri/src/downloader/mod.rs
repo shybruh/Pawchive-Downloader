@@ -7,6 +7,7 @@
 pub mod albums;
 pub mod batch;
 pub mod cloud;
+pub mod cloud_task;
 pub mod gdrive;
 pub mod extract;
 pub mod fetch;

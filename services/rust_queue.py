@@ -49,6 +49,15 @@ def available() -> bool:
     return bool(_URL and _TOKEN) and os.environ.get("PAWCHIVE_PYTHON_DOWNLOADER", "") != "1"
 
 
+def _cloud_of(t):
+    """A cloud row's details for the engine (src-tauri/src/downloader/cloud_task.rs), or None"""
+    item = getattr(t, "cloud_item", None)
+    if not isinstance(item, dict):
+        return None
+    from core import folder_naming
+    return dict(item, include_service=bool(folder_naming.include_service))
+
+
 def _key(t) -> str:
     d = t.__dict__
     k = d.get("_rkey")
@@ -448,6 +457,7 @@ class RustDownloader(FileDownloader):
             "telegram_message_id": getattr(t, "telegram_message_id", 0) or 0,
             "post_url": getattr(t, "post_url", "") or "", "post_date": getattr(t, "post_date", "") or "",
             "user_id": str(getattr(t, "user_id", "") or ""),
+            "cloud": _cloud_of(t),
             "fallback_urls": [u for u in (getattr(t, "fallback_urls", None) or []) if isinstance(u, str)],
             "post_info_path": getattr(t, "post_info_path", "") or "",
             "status": t.status, "error_msg": t.error_msg or "", "retry_count": int(getattr(t, "retry_count", 0) or 0),

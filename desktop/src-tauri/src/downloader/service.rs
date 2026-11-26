@@ -143,6 +143,15 @@ impl Hooks for Remote {
         let exe = a.get(0).and_then(Value::as_str).filter(|s| !s.is_empty())?;
         Some((exe.to_string(), a.get(1).and_then(Value::as_str).unwrap_or("").to_string()))
     }
+    fn cloud(&self) -> Option<(String, String)> {
+        if !super::cloud_task::engine_runs_cloud() {
+            return None;
+        }
+        // (GoFile Premium's token lives in the app's credentials vault)
+        let a = self.0.ask("cloud", json!([]));
+        let s = |i: usize| a.get(i).and_then(Value::as_str).unwrap_or("").to_string();
+        Some((s(0), s(1)))
+    }
     fn changed(&self, c: &Cell) {
         view_changed();
         {
@@ -555,8 +564,12 @@ fn retried_restored(method: &str, id: &str, n: usize, cells: &[Cell]) -> Value {
     Value::Null
 }
 
-/// A cloud host's link (MEGA, Drive, Dropbox, GoFile): the app downloads those
+/// A cloud host's link (MEGA, Drive, Dropbox, GoFile) the app downloads itself (only with
+/// PAWCHIVE_PYTHON_CLOUD=1: the engine's queue runs them, cloud_task.rs)
 fn cloud_link(url: &str) -> bool {
+    if super::cloud_task::engine_runs_cloud() {
+        return false;
+    }
     let u = url.to_lowercase();
     ["mega.nz", "mega.co.nz", "mega.io", "drive.google.com", "docs.google.com", "drive.usercontent.google.com", "dropbox.com", "gofile.io"]
         .iter()
