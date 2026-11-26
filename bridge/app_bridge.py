@@ -2643,6 +2643,22 @@ class AppBridge(QObject):
             logger.success(f"Added {len(tasks)} tasks from {n_posts} selected posts to queue.", category="queue")
 
     def _async_fetch_and_start(self, parsed: URLParseResult, auto_start: bool):
+        """A link's scan, plan and files into the queue (on a worker thread). A link ends up marked
+        as queued (_queued_links) only when its files went in: one that queued nothing (cancelled,
+        turned off, no posts, everything filtered out or already on disk, an error) is unmarked, so
+        it can be added again (it was refused as a duplicate until some download finished)."""
+        queued = False
+        try:
+            queued = bool(self._fetch_and_start(parsed, auto_start))
+        finally:
+            if not queued:
+                try:
+                    self._queued_links.discard(self._get_link_identity(parsed)[1])
+                except Exception:
+                    pass
+
+    def _fetch_and_start(self, parsed: URLParseResult, auto_start: bool) -> bool:
+        """_async_fetch_and_start's work: True when the link's files went into the queue"""
         try:
             if self._refuse_if_disabled(getattr(parsed, "raw_url", "") or parsed.domain):
                 self._is_downloading = bool(self.downloader._is_running)
@@ -2953,6 +2969,7 @@ class AppBridge(QObject):
                 self.downloader.append_tasks(tasks, options=options, cookie_str=self._cookie_string)
                 self._status_text = f"Queued {len(tasks)} files ({creator_name})."
                 self.statusTextChanged.emit()
+            return True
 
         except Exception as e:
             logger.error(f"Error during task initialization: {e}", category="downloader")
