@@ -5081,6 +5081,10 @@ class AppBridge(QObject):
                     # Group tasks by (service, user_id or creator_name)
                     grouped = {}
                     for _t in tasks_done:
+                        # (a cloud link isn't a creator's post on the site: it neither adds a creator
+                        # nor moves one's "downloaded up to")
+                        if cloud_platform(getattr(_t, "url", "") or ""):
+                            continue
                         svc = getattr(_t, "service", "").strip().lower()
                         uid = (getattr(_t, "user_id", "") or getattr(_t, "creator_name", "")).strip().lower()
                         if svc and uid:
