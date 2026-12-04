@@ -4689,6 +4689,16 @@ class AppBridge(QObject):
             return None
         return link.call(fn, json.loads(json.dumps(args, default=str)))
 
+    def _engine_call_progress(self, fn: str, progress, cancelled, **args):
+        """_engine_call for a long call: its progress notes to progress(), stopped when cancelled()"""
+        from services import rust_queue
+        if not rust_queue.available():
+            return None
+        link = rust_queue.shared_link()
+        if not link.connect():
+            return None
+        return link.call(fn, json.loads(json.dumps(args, default=str)), progress=progress, cancelled=cancelled)
+
     def _queue_file_call(self, op: str, **args):
         """The engine's queue file (src-tauri/src/downloader/queue_file.rs): see _engine_call"""
         return self._engine_call("queue_file", op=op, **args)
@@ -6053,26 +6063,38 @@ class AppBridge(QObject):
         self._folder_move_cancel = cancel
 
         def _move():
-            from core.folder_mover import move_folder_contents, count_files
-            total = sum(count_files(d)[0] for d in olds)
-            state = {"done": 0, "last": 0.0}
+            # The files are moved by the engine (src-tauri/src/watchlist/folder_move.rs), else here
+            def _on_progress(v, *rest):
+                if isinstance(v, dict) and "done" in v:
+                    self.watchlistFolderMoveProgress.emit(userId, service, int(v["done"]), int(v.get("total") or 0))
+            r = self._engine_call_progress("folder_move", _on_progress, cancel.is_set,
+                                           dirs=olds, new_dir=new_dir, download_dir=self._download_dir or "")
+            if r is not None and r[0] and isinstance(r[1], dict):
+                v = r[1]
+                total, moved, dup, renamed = int(v.get("total") or 0), int(v.get("moved") or 0), int(v.get("duplicates") or 0), int(v.get("renamed") or 0)
+                errors = list(v.get("errors") or [])
+                stopped = bool(v.get("stopped")) or cancel.is_set()
+            else:
+                from core.folder_mover import move_folder_contents, count_files
+                total = sum(count_files(d)[0] for d in olds)
+                state = {"done": 0, "last": 0.0}
 
-            def _on_file(old, new):
-                state["done"] += 1
-                now = time.monotonic()
-                if now - state["last"] > 0.2:
-                    state["last"] = now
-                    self.watchlistFolderMoveProgress.emit(userId, service, state["done"], total)
+                def _on_file(old, new):
+                    state["done"] += 1
+                    now = time.monotonic()
+                    if now - state["last"] > 0.2:
+                        state["last"] = now
+                        self.watchlistFolderMoveProgress.emit(userId, service, state["done"], total)
 
-            moved = dup = renamed = 0
-            errors = []
-            for d in olds:
-                r = move_folder_contents(d, new_dir, cancel=cancel, on_file=_on_file)
-                moved, dup, renamed = moved + r.moved, dup + r.duplicates, renamed + r.renamed
-                errors += r.errors
-                if cancel.is_set():
-                    break
-            stopped = cancel.is_set()
+                moved = dup = renamed = 0
+                errors = []
+                for d in olds:
+                    r = move_folder_contents(d, new_dir, cancel=cancel, on_file=_on_file)
+                    moved, dup, renamed = moved + r.moved, dup + r.duplicates, renamed + r.renamed
+                    errors += r.errors
+                    if cancel.is_set():
+                        break
+                stopped = cancel.is_set()
 
             def _done():
                 self._folder_move_cancel = None

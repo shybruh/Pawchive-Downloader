@@ -870,6 +870,7 @@ fn handle(msg: &Value) {
                 "settings" => crate::settings::call(args),
                 "queue_file" => super::queue_file::call(args),
                 "batch" => super::batch::call(args),
+                "folder_move" => crate::watchlist::folder_move::call(id, args),
                 "cloud_download" => super::cloud::call(id, args),
                 "vault" => crate::vault::call(id, args),
                 "decompress" => crate::decompress::call(id, args),

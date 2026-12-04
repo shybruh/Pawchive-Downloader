@@ -1,0 +1,172 @@
+{
+ "old_tree": {
+  "only_old.jpg": "aaaaaaaaaa",
+  "same.jpg": "ssssssssssssssssssss",
+  "clash.png": "old version",
+  "clash2.png": "old two",
+  "Post A/1.jpg": "ppppp",
+  "Post A/2.jpg": "qqqqqq",
+  "Post A/deep/x.bin": "deep",
+  "Shared/keep.txt": "shared old",
+  "Shared/same_in.txt": "same inside",
+  "Shared/Sub/n.txt": "n",
+  "Folder clash/f.txt": "folder clash old",
+  "日本 ✨/ü.gif": "unicode",
+  "empty_dir/": null
+ },
+ "new_tree": {
+  "same.jpg": "ssssssssssssssssssss",
+  "clash.png": "new version!!",
+  "clash2.png": "new two!",
+  "clash2 (2).png": "taken already",
+  "Shared/same_in.txt": "same inside",
+  "Shared/existing.txt": "only new",
+  "Folder clash": "a file named like the old folder"
+ },
+ "move": {
+  "count_before": [
+   12,
+   108
+  ],
+  "moved": 10,
+  "duplicates": 2,
+  "renamed": 3,
+  "errors": [],
+  "files": [
+   [
+    "<B>\\old\\Folder clash\\f.txt",
+    "<B>\\new\\Folder clash (2)\\f.txt"
+   ],
+   [
+    "<B>\\old\\Post A\\1.jpg",
+    "<B>\\new\\Post A\\1.jpg"
+   ],
+   [
+    "<B>\\old\\Post A\\2.jpg",
+    "<B>\\new\\Post A\\2.jpg"
+   ],
+   [
+    "<B>\\old\\Post A\\deep\\x.bin",
+    "<B>\\new\\Post A\\deep\\x.bin"
+   ],
+   [
+    "<B>\\old\\Shared\\Sub\\n.txt",
+    "<B>\\new\\Shared\\Sub\\n.txt"
+   ],
+   [
+    "<B>\\old\\Shared\\keep.txt",
+    "<B>\\new\\Shared\\keep.txt"
+   ],
+   [
+    "<B>\\old\\Shared\\same_in.txt",
+    "<B>\\new\\Shared\\same_in.txt"
+   ],
+   [
+    "<B>\\old\\clash.png",
+    "<B>\\new\\clash (2).png"
+   ],
+   [
+    "<B>\\old\\clash2.png",
+    "<B>\\new\\clash2 (3).png"
+   ],
+   [
+    "<B>\\old\\only_old.jpg",
+    "<B>\\new\\only_old.jpg"
+   ],
+   [
+    "<B>\\old\\same.jpg",
+    "<B>\\new\\same.jpg"
+   ],
+   [
+    "<B>\\old\\日本 ✨\\ü.gif",
+    "<B>\\new\\日本 ✨\\ü.gif"
+   ]
+  ],
+  "old_after": null,
+  "new_after": {
+   "Folder clash": "a file named like the old folder",
+   "Folder clash (2)/f.txt": "folder clash old",
+   "Post A/1.jpg": "ppppp",
+   "Post A/2.jpg": "qqqqqq",
+   "Post A/deep/x.bin": "deep",
+   "Shared/Sub/n.txt": "n",
+   "Shared/existing.txt": "only new",
+   "Shared/keep.txt": "shared old",
+   "Shared/same_in.txt": "same inside",
+   "clash (2).png": "old version",
+   "clash.png": "new version!!",
+   "clash2 (2).png": "taken already",
+   "clash2 (3).png": "old two",
+   "clash2.png": "new two!",
+   "empty_dir/": null,
+   "only_old.jpg": "aaaaaaaaaa",
+   "same.jpg": "ssssssssssssssssssss",
+   "日本 ✨/ü.gif": "unicode"
+  }
+ },
+ "download_dir": "<B>\\dl",
+ "pick": [
+  {
+   "dirs": [
+    "<B>\\dl\\A",
+    "<B>\\other\\A"
+   ],
+   "new_dir": "<B>\\newparent\\target",
+   "folders": [
+    "<B>\\dl\\A",
+    "<B>\\other\\A"
+   ]
+  },
+  {
+   "dirs": [
+    "<B>\\dl",
+    "<B>\\dl\\A"
+   ],
+   "new_dir": "<B>\\newparent\\target",
+   "folders": [
+    "<B>\\dl\\A"
+   ]
+  },
+  {
+   "dirs": [
+    "<B>\\dl\\A"
+   ],
+   "new_dir": "<B>\\dl\\A\\inner",
+   "folders": []
+  },
+  {
+   "dirs": [
+    "<B>\\dl\\A\\inner"
+   ],
+   "new_dir": "<B>\\dl\\A",
+   "folders": []
+  },
+  {
+   "dirs": [
+    "<B>\\dl\\A",
+    "<B>\\dl\\a",
+    "<B>\\dl\\A\\"
+   ],
+   "new_dir": "<B>\\elsewhere\\B",
+   "folders": [
+    "<B>\\dl\\A"
+   ]
+  },
+  {
+   "dirs": [
+    "<B>\\missing",
+    "",
+    "<B>\\other\\A"
+   ],
+   "new_dir": "<B>\\other\\A",
+   "folders": []
+  },
+  {
+   "dirs": [
+    "<B>/other/A"
+   ],
+   "new_dir": "<B>\\OTHER\\a",
+   "folders": []
+  }
+ ]
+}
