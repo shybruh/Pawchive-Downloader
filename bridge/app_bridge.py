@@ -117,6 +117,22 @@ def album_tasks(provider: str, title, files, download_dir: str, post_id: str):
 
 
 class AppBridge(QObject):
+    # The settings kept in Rust (src-tauri/src/bridge/window_settings.rs): property → this copy's attribute
+    _RUST_SETTINGS = {
+        "pageStart": "_page_start", "pageEnd": "_page_end", "filterCharacters": "_filter_characters",
+        "dateAfter": "_date_after", "dateBefore": "_date_before", "minFileSize": "_min_file_size",
+        "maxFileSize": "_max_file_size", "filterType": "_filter_type", "skipArchives": "_skip_archives",
+        "downloadThumbnailsOnly": "_download_thumbnails_only", "fallbackToThumbnails": "_fallback_to_thumbnails",
+        "redownloadSmallFiles": "_redownload_small_files", "skipPostCovers": "_skip_post_covers",
+        "datePrefix": "_date_prefix", "fileIndexPrefix": "_file_index_prefix",
+        "autoDeleteFailed": "_auto_delete_failed", "filenameStyle": "_filename_style",
+        "filenameTemplate": "_filename_template", "downloadDelay": "_download_delay",
+        "savePostMetadata": "_save_post_metadata", "downloadEmbeds": "_download_embeds",
+        "openFolderOnComplete": "_open_folder_on_complete", "playCompletionSound": "_play_completion_sound",
+        "telegramSafetyAcknowledged": "_telegram_safety_acknowledged",
+        "telegramLiabilityAcknowledged": "_telegram_liability_acknowledged",
+    }
+
     # Signals for properties
     currentUrlChanged = Signal()
     pageStartChanged = Signal()
@@ -292,6 +308,16 @@ class AppBridge(QObject):
                 from core.auth_manager import auth_manager
                 return [auth_manager.get_credential("gofile", "token") or "", self._download_dir or ""]
             rust_queue.shared_link().handlers["cloud"] = _cloud_answer
+
+            # The simple settings are kept, served and saved in Rust once the settings were loaded
+            # there (src-tauri/src/bridge/window_settings.rs); this bridge's copy is told each new
+            # value, for its downloads
+            def _setting_changed(args):
+                prop, value = args[0], args[1]
+                attr = self._RUST_SETTINGS.get(prop)
+                if attr:
+                    setattr(self, attr, value)
+            rust_queue.shared_link().note_handlers["setting_changed"] = _setting_changed
 
             # Where Windows drives are on Linux (settings.json's "windows_drive_mount"), for the
             # engine's translation of paths saved on the other system (src-tauri/src/path_translation.rs)

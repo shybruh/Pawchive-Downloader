@@ -7,6 +7,7 @@
 pub mod decompressor;
 pub mod gallery;
 pub mod live;
+pub mod window_settings;
 pub mod link_vault;
 pub mod gallery_tools;
 
@@ -86,13 +87,30 @@ impl Overlay for AppBridge {
         METHODS.contains(&method)
     }
 
-    // (the download's live numbers: live.rs)
+    // (the download's live numbers: live.rs; the simple settings, once loaded: window_settings.rs)
     fn props(&self) -> Vec<(&'static str, &'static str)> {
-        live::PROPS.to_vec()
+        let mut p = live::PROPS.to_vec();
+        if window_settings::ready() {
+            p.extend(window_settings::DEFS.iter().map(|d| (d.0, match d.1 {
+                window_settings::Kind::Int => "int",
+                window_settings::Kind::Str => "QString",
+                window_settings::Kind::Bool => "bool",
+                window_settings::Kind::Float => "double",
+            })));
+        }
+        p
     }
 
     fn get(&self, prop: &str) -> Option<Value> {
-        live::get(prop)
+        live::get(prop).or_else(|| window_settings::get(prop))
+    }
+
+    fn writable(&self, prop: &str) -> bool {
+        window_settings::ready() && window_settings::DEFS.iter().any(|d| d.0 == prop)
+    }
+
+    fn set(&self, prop: &str, value: Value) -> Result<Value, String> {
+        window_settings::set(prop, &value)
     }
 
     fn call(&self, method: &str, args: Vec<Value>) -> Result<Value, String> {

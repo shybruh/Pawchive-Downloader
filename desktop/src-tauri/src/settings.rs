@@ -259,6 +259,54 @@ fn home() -> String {
     std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_else(|_| ".".into())
 }
 
+/// The app's settings.json (from its load)
+fn app_path() -> &'static Mutex<String> {
+    static P: OnceLock<Mutex<String>> = OnceLock::new();
+    P.get_or_init(Default::default)
+}
+
+/// Keys changed here waiting to be written (a moment later, together)
+fn pending() -> &'static Mutex<Option<Map<String, Value>>> {
+    static P: OnceLock<Mutex<Option<Map<String, Value>>>> = OnceLock::new();
+    P.get_or_init(Default::default)
+}
+
+/// One of the app's saved settings changed here (window_settings.rs): written to settings.json half a
+/// second later with any others changed meanwhile, the rest of the file as it is
+pub fn set_key(key: &str, value: Value) {
+    if let Some(m) = current().lock().unwrap().as_mut() {
+        m.insert(key.to_string(), value.clone());
+    }
+    let mut p = pending().lock().unwrap();
+    let start = p.is_none();
+    p.get_or_insert_with(Map::new).insert(key.to_string(), value);
+    drop(p);
+    if start {
+        std::thread::spawn(|| {
+            std::thread::sleep(std::time::Duration::from_millis(500));
+            write_pending();
+        });
+    }
+}
+
+fn write_pending() {
+    let Some(changes) = pending().lock().unwrap().take() else { return };
+    let path = app_path().lock().unwrap().clone();
+    if path.is_empty() {
+        return;
+    }
+    let mut on_disk: Map<String, Value> = std::fs::read_to_string(&path).ok()
+        .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+        .and_then(|v| v.as_object().cloned())
+        .unwrap_or_default();
+    for (k, v) in changes {
+        on_disk.insert(k, v);
+    }
+    if let Err(e) = atomic_write(&path, &file_text(&on_disk)) {
+        log("error", &format!("Failed to save settings: {e}"));
+    }
+}
+
 /// Call "settings": {"op": "load", "path"} → {"settings", "mount_pattern"}; {"op": "save", "path",
 /// "settings"} → null
 pub fn call(a: &Value) -> Result<Value, String> {
@@ -271,10 +319,23 @@ pub fn call(a: &Value) -> Result<Value, String> {
                 crate::path_translation::set_mount_pattern(p);
             }
             *current().lock().unwrap() = Some(s.clone());
+            *app_path().lock().unwrap() = path.to_string();
+            crate::bridge::window_settings::init(&s);
             Ok(json!({"settings": s, "mount_pattern": pattern}))
         }
         "save" => {
-            let s = a["settings"].as_object().cloned().ok_or("no settings")?;
+            let mut s = a["settings"].as_object().cloned().ok_or("no settings")?;
+            // (the settings kept here are written as they are here: the app's copy may be a moment behind)
+            if crate::bridge::window_settings::ready() {
+                for (prop, key) in crate::bridge::window_settings::saved_keys() {
+                    if s.contains_key(key) {
+                        if let Some(v) = crate::bridge::window_settings::get(prop) {
+                            s.insert(key.to_string(), v);
+                        }
+                    }
+                }
+            }
+            pending().lock().unwrap().take(); // (in this save already)
             match atomic_write(path, &file_text(&s)) {
                 Ok(()) => {
                     *current().lock().unwrap() = Some(s);

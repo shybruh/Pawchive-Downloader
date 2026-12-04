@@ -63,6 +63,7 @@ fn natives(app_version: &str, engine: &Arc<Engine>, events: &Events) -> Natives 
     }
     let app_bridge = crate::bridge::AppBridge::new(events.clone());
     crate::bridge::live::set_events(events.clone());
+    crate::bridge::window_settings::set_events(events.clone());
     // The Gallery's search inside subfolders, new folders and undo
     let tools: Arc<dyn NativeObject> = Arc::new(crate::bridge::gallery_tools::Object(
         crate::bridge::gallery_tools::GalleryTools::new(app_bridge.gallery(), Some(events.clone()))));
@@ -243,10 +244,18 @@ async fn serve(
                 continue;
             }
         }
-        if op == "get" {
+        if op == "get" || op == "set" {
             let prop = req.get("prop").and_then(Value::as_str).unwrap_or("");
             if let Some(ov) = natives.overlay_prop(target, prop) {
-                let _ = out_tx.send(json!({"id": id, "ok": true, "result": ov.get(prop).unwrap_or(Value::Null)}).to_string());
+                let reply = if op == "get" {
+                    json!({"id": id, "ok": true, "result": ov.get(prop).unwrap_or(Value::Null)})
+                } else {
+                    match ov.set(prop, req.get("value").cloned().unwrap_or(Value::Null)) {
+                        Ok(result) => json!({"id": id, "ok": true, "result": result}),
+                        Err(error) => json!({"id": id, "ok": false, "error": error}),
+                    }
+                };
+                let _ = out_tx.send(reply.to_string());
                 continue;
             }
         }

@@ -116,10 +116,11 @@ Each step is checked against the running app before its Python code is deleted. 
   | `watchlist` | watchlist slots and the background check | the check for new posts, the database (watchlist.db) and the window's list (`appBridge.watchlistModel`: filters, order, counts, on-disk check) run in Rust (`src-tauri/src/watchlist/`, `host/watchlist.rs`); the entries and the bridge's watchlist actions are still Python. Favorites wait for it: they are watchlist entries |
   | `postSelection` | "Select posts…" fetch and the picker's results | |
   | `downloads` | start / stop / pause, queue import and export, run results | |
-  | `settings` | the option properties (what remains in `appBridge`) | last |
+  | `settings` | the option properties (what remains in `appBridge`) | in progress: the 25 simple ones (pages, characters, dates, sizes, file type, the file-handling switches, file names, the delay, what happens on completion, the Telegram notices) are kept, served and saved in Rust once the settings are loaded there (`src-tauri/src/bridge/window_settings.rs`: each changed key is written to settings.json on its own, the app's whole-file saves keep Rust's values; checked against the bridge's setters, `tools/golden_window_settings.py`); Python's copy is told each new value for its downloads. The rest (download folder, bandwidth, privacy, cookies…) still Python |
 
   Parts of `appBridge` can move to Rust before the whole object does: the host answers the
-  methods a Rust part handles (`host/native.rs` `Overlay`) and passes the rest to Python.
+  methods and properties a Rust part handles (`host/native.rs` `Overlay`, properties the window
+  sets included) and passes the rest to Python.
 
   The bridge members nothing used (~2,300 lines: Qt-interface leftovers, and engine features the
   new UI never exposed such as batch rename, auto-sort, broken-file scan and the video-length

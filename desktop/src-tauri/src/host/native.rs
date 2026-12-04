@@ -117,6 +117,13 @@ pub trait Overlay: Send + Sync {
     fn get(&self, _prop: &str) -> Option<Value> {
         None
     }
+    /// The window may set this one (set below)
+    fn writable(&self, _prop: &str) -> bool {
+        false
+    }
+    fn set(&self, prop: &str, _value: Value) -> Result<Value, String> {
+        Err(format!("{prop} is read-only"))
+    }
 }
 
 impl Natives {
@@ -150,7 +157,7 @@ impl Natives {
         for (name, ov) in self.1.iter() {
             let Some(props) = result.get_mut(name).and_then(|o| o.get_mut("props")).and_then(Value::as_object_mut) else { continue };
             for (p, kind) in ov.props() {
-                props.insert(p.to_string(), json!({"type": kind, "writable": false, "value": ov.get(p).unwrap_or(Value::Null), "lazy": false}));
+                props.insert(p.to_string(), json!({"type": kind, "writable": ov.writable(p), "value": ov.get(p).unwrap_or(Value::Null), "lazy": false}));
             }
         }
     }

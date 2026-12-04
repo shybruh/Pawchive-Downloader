@@ -1,0 +1,1172 @@
+{
+ "settings": {
+  "pageStart": {
+   "kind": "int",
+   "start": 1,
+   "steps": [
+    {
+     "set": 5,
+     "holds": 5,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 5,
+     "holds": 5,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": 0,
+     "holds": 1,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": -3,
+     "holds": 1,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": 250,
+     "holds": 250,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 999999,
+     "holds": 999999,
+     "announced": true,
+     "saved": false
+    }
+   ]
+  },
+  "pageEnd": {
+   "kind": "int",
+   "start": 999999,
+   "steps": [
+    {
+     "set": 5,
+     "holds": 5,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 5,
+     "holds": 5,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": 0,
+     "holds": 1,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": -3,
+     "holds": 1,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": 250,
+     "holds": 250,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 999999,
+     "holds": 999999,
+     "announced": true,
+     "saved": false
+    }
+   ]
+  },
+  "filterCharacters": {
+   "kind": "str",
+   "start": "",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": false
+    }
+   ]
+  },
+  "dateAfter": {
+   "kind": "str",
+   "start": "",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": false
+    }
+   ]
+  },
+  "dateBefore": {
+   "kind": "str",
+   "start": "",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": false
+    }
+   ]
+  },
+  "minFileSize": {
+   "kind": "str",
+   "start": "",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": true
+    }
+   ]
+  },
+  "maxFileSize": {
+   "kind": "str",
+   "start": "",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": true
+    }
+   ]
+  },
+  "filterType": {
+   "kind": "str",
+   "start": "all",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": false
+    }
+   ]
+  },
+  "skipArchives": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "downloadThumbnailsOnly": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "fallbackToThumbnails": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "redownloadSmallFiles": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "skipPostCovers": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "datePrefix": {
+   "kind": "bool",
+   "start": true,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "fileIndexPrefix": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "autoDeleteFailed": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "filenameStyle": {
+   "kind": "str",
+   "start": "post_title",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": true
+    }
+   ]
+  },
+  "filenameTemplate": {
+   "kind": "str",
+   "start": "{title} - {orig_name}",
+   "steps": [
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "x",
+     "holds": "x",
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": "",
+     "holds": "",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "日本語 ✨",
+     "holds": "日本語 ✨",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "100",
+     "holds": "100",
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": "all",
+     "holds": "all",
+     "announced": true,
+     "saved": true
+    }
+   ]
+  },
+  "downloadDelay": {
+   "kind": "float",
+   "start": 2.0,
+   "steps": [
+    {
+     "set": 2.5,
+     "holds": 2.5,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 2.5,
+     "holds": 2.5,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": 0.125,
+     "holds": 0.12,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 2.675,
+     "holds": 2.67,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 3,
+     "holds": 3.0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0.0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1.005,
+     "holds": 1.0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 10.0,
+     "holds": 10.0,
+     "announced": true,
+     "saved": true
+    }
+   ]
+  },
+  "savePostMetadata": {
+   "kind": "bool",
+   "start": true,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "downloadEmbeds": {
+   "kind": "bool",
+   "start": true,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "openFolderOnComplete": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "playCompletionSound": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "telegramSafetyAcknowledged": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  },
+  "telegramLiabilityAcknowledged": {
+   "kind": "bool",
+   "start": false,
+   "steps": [
+    {
+     "set": true,
+     "holds": true,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": true,
+     "holds": true,
+     "announced": false,
+     "saved": false
+    },
+    {
+     "set": false,
+     "holds": false,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 1,
+     "holds": 1,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": 0,
+     "holds": 0,
+     "announced": true,
+     "saved": true
+    },
+    {
+     "set": false,
+     "holds": 0,
+     "announced": false,
+     "saved": false
+    }
+   ]
+  }
+ },
+ "conversions": [
+  {
+   "value": null,
+   "str": "None",
+   "bool": false,
+   "float": null
+  },
+  {
+   "value": "",
+   "str": "",
+   "bool": false,
+   "float": null
+  },
+  {
+   "value": "12",
+   "str": "12",
+   "bool": true,
+   "float": 12.0
+  },
+  {
+   "value": 12,
+   "str": "12",
+   "bool": true,
+   "float": 12.0
+  },
+  {
+   "value": 12.5,
+   "str": "12.5",
+   "bool": true,
+   "float": 12.5
+  },
+  {
+   "value": true,
+   "str": "True",
+   "bool": true,
+   "float": 1.0
+  },
+  {
+   "value": false,
+   "str": "False",
+   "bool": false,
+   "float": 0.0
+  },
+  {
+   "value": 0,
+   "str": "0",
+   "bool": false,
+   "float": 0.0
+  },
+  {
+   "value": 1,
+   "str": "1",
+   "bool": true,
+   "float": 1.0
+  },
+  {
+   "value": "false",
+   "str": "false",
+   "bool": true,
+   "float": null
+  },
+  {
+   "value": "0",
+   "str": "0",
+   "bool": true,
+   "float": 0.0
+  },
+  {
+   "value": [],
+   "str": "[]",
+   "bool": false,
+   "float": null
+  },
+  {
+   "value": {},
+   "str": "{}",
+   "bool": false,
+   "float": null
+  },
+  {
+   "value": [
+    1
+   ],
+   "str": "[1]",
+   "bool": true,
+   "float": null
+  },
+  {
+   "value": "日本",
+   "str": "日本",
+   "bool": true,
+   "float": null
+  }
+ ]
+}
